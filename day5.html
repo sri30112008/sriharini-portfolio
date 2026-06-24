@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olive Garden Bistro</title>
+    <style>
+        :root {
+            --bg: #faf4ef;
+            --primary: #3a5a40;
+            --accent: #c17a57;
+            --text: #2a2a2a;
+            --muted: #6b6b6b;
+            --card: #ffffff;
+            --shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(58,90,64,0.95), rgba(193,122,87,0.95));
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        header .brand {
+            font-size: 2.2rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            opacity: 0.95;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+            gap: 2rem;
+            align-items: center;
+            padding: 3rem 1.5rem 1.5rem;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #474747;
+            margin-bottom: 1.5rem;
+            max-width: 34rem;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.95rem 1.8rem;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        .hero-card {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--card);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .section {
+            padding: 3rem 1.5rem;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .about div {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .about div h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .menu-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .menu-card p {
+            margin-bottom: 1rem;
+            color: var(--muted);
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.15rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.75rem;
+        }
+
+        .contact-info,
+        .reservation {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3,
+        .reservation h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .contact-info p,
+        .reservation p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .reservation form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .reservation input,
+        .reservation textarea,
+        .reservation select {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font: inherit;
+        }
+
+        .reservation button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.95rem 1.25rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* Shinchan Toys section styles */
+        .toys-section .toys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .toy-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        .toy-card img{
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .toy-card h4{
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .toy-meta{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:0.5rem;
+        }
+
+        .toy-price{color:var(--accent);font-weight:700}
+
+        .toy-actions{display:flex;gap:0.5rem}
+
+        .btn-secondary{
+            background:transparent;
+            border:1px solid #ddd;
+            padding:0.5rem 0.75rem;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        .btn-primary{
+            background:var(--primary);
+            color:white;
+            border:none;
+            padding:0.5rem 0.75rem;
+            border-radius:10px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div style="display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto;">
+            <div>
+                <div class="brand">Olive Garden Bistro</div>
+                <p style="margin-top:0.25rem;opacity:0.95;">Fresh Mediterranean-inspired cuisine in a cozy dining room.</p>
+            </div>
+            <nav style="display:flex;gap:1rem;align-items:center;">
+                <a href="#" style="color:rgba(255,255,255,0.95);text-decoration:none;">Home</a>
+                <a href="#" style="color:rgba(255,255,255,0.95);text-decoration:none;">Menu</a>
+                <a href="#reservation" style="color:rgba(255,255,255,0.95);text-decoration:none;">Reservations</a>
+                <a href="#toys" style="color:rgba(255,255,255,0.95);text-decoration:none;">Shinchan Toys</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Elevate your dinner with flavors that feel like home.</h1>
+            <p>Join us for dinner, brunch, or a private gathering. We bring classic favorites, chef specials, and warm hospitality together in every plate.</p>
+            <a class="btn" href="#reservation">Book a table</a>
+        </div>
+        <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant dish and interior">
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>At Olive Garden Bistro, we celebrate fresh ingredients and friendly service. Our menu features locally sourced produce, artisan breads, and creative dishes designed for sharing.</p>
+        </div>
+        <div class="about">
+            <div>
+                <h3>Seasonal Menus</h3>
+                <p>Each season brings new flavors. We update our menu regularly to highlight the freshest vegetables, herbs, and premium proteins from local farms.</p>
+            </div>
+            <div>
+                <h3>Warm Ambiance</h3>
+                <p>Relax in an inviting dining room with soft lighting, natural textures, and modern rustic design. Perfect for date night, family meals, or celebrations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>Featured Menu</h2>
+            <p>Chef favorites and house specialties that everyone loves. From starters to desserts, every dish is crafted with care.</p>
+        </div>
+        <div class="menu-grid">
+            <article class="menu-card">
+                <h3>Herb-Roasted Chicken</h3>
+                <p>Bone-in chicken roasted with rosemary, lemon, garlic, and seasonal vegetables.</p>
+                <div class="price">$24</div>
+            </article>
+            <article class="menu-card">
+                <h3>Wood-Fired Margherita</h3>
+                <p>Fresh mozzarella, San Marzano tomatoes, basil, and extra virgin olive oil on a thin charred crust.</p>
+                <div class="price">$18</div>
+            </article>
+            <article class="menu-card">
+                <h3>Seafood Risotto</h3>
+                <p>Creamy Arborio rice with shrimp, scallops, mussels, and citrus gremolata.</p>
+                <div class="price">$28</div>
+            </article>
+            <article class="menu-card">
+                <h3>Chocolate Olive Oil Cake</h3>
+                <p>Decadent chocolate cake with berry compote and whipped mascarpone.</p>
+                <div class="price">$10</div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section toys-section" id="toys">
+        <div class="section-title">
+            <h2>Shinchan Toys Department</h2>
+            <p>Collectible toys and playful merch inspired by Shinchan — perfect for fans and gift-giving.</p>
+        </div>
+        <div class="toys-grid">
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan1/600/400" alt="Shinchan plush toy">
+                <h4>Shinchan Plush</h4>
+                <p class="toy-meta"><span class="toy-price">$19.99</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan2/600/400" alt="Shinchan action figure">
+                <h4>Action Figure</h4>
+                <p class="toy-meta"><span class="toy-price">$24.99</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan3/600/400" alt="Shinchan keychain">
+                <h4>Keychain</h4>
+                <p class="toy-meta"><span class="toy-price">$6.50</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan4/600/400" alt="Shinchan puzzle">
+                <h4>Mini Puzzle</h4>
+                <p class="toy-meta"><span class="toy-price">$12.00</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan5/600/400" alt="Shinchan t-shirt">
+                <h4>Kid's T-shirt</h4>
+                <p class="toy-meta"><span class="toy-price">$14.99</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+
+            <article class="toy-card">
+                <img src="https://picsum.photos/seed/shinchan6/600/400" alt="Shinchan lunchbox">
+                <h4>Lunchbox</h4>
+                <p class="toy-meta"><span class="toy-price">$11.50</span></p>
+                <div class="toy-actions">
+                    <button class="btn-secondary">View</button>
+                    <button class="btn-primary">Add to cart</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" id="reservation">
+        <div class="section-title">
+            <h2>Reservations</h2>
+            <p>Reserve your table online or give us a call. We look forward to making your next meal special.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Contact</h3>
+                <p>123 Olive Street, Garden City</p>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: hello@olivegardenbistro.com</p>
+                <p>Open daily: 11:30am - 10:00pm</p>
+            </div>
+            <div class="reservation">
+                <h3>Book a Table</h3>
+                <form>
+                    <input type="text" placeholder="Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <select required>
+                        <option value="">Party size</option>
+                        <option>2 people</option>
+                        <option>4 people</option>
+                        <option>6 people</option>
+                        <option>8+ people</option>
+                    </select>
+                    <input type="date" required>
+                    <textarea rows="4" placeholder="Special requests"></textarea>
+                    <button type="submit">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Olive Garden Bistro. Crafted with care for every guest.</p>
+    </footer>
+</body>
+</html>
